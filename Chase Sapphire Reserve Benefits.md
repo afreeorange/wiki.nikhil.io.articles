@@ -1,8 +1,6 @@
-At-a-glance benefits with hyperlinks for enhanced consumerism 🥰
+At-a-glance benefits with hyperlinks for enhanced consumerism 🥰 Not a complete list; just stuff pertinent to me.
 
-## Pertinent Stuff
-
-### Travel
+## Travel
 
 - $300 yearly travel credit.
 - $250 _semi-annually_ towards hotels featured on [_The Edit_](https://www.chase.com/travel/the-edit).
@@ -13,20 +11,25 @@ At-a-glance benefits with hyperlinks for enhanced consumerism 🥰
 - Some kind of 'Platinum Elite Status' at [IGH Hotels and Resorts](https://www.ihg.com/hotels/us/en/reservation).
 - When you have difficulties traveling (delayed/canceled flight, missing baggage, etc), review [Travel Insurance Benefits](https://www.chase.com/personal/credit-cards/education/basics/chase-sapphire-travel-insurance-guide). You will [file claims here](https://www.chasecardbenefits.com/dashboard/login).
 
-### Food
+## Food
 
-- DoorDash
-  - Total of $300 annually.   - $5 _per month_ on restaurants.   - $10 _per month_ on groceries.   - Free [DashPass](https://help.doordash.com/consumers/s/article/Chase-Partnership?language=en_US#DPBenefits) - Activate by Dec. 31, 2027.
+- DoorDash:
+  - Total of $300 annually.
+  - $5 _per month_ on restaurants.
+  - $10 _per month_ on groceries.
+  - Free [DashPass](https://help.doordash.com/consumers/s/article/Chase-Partnership?language=en_US#DPBenefits) -- Activate by Dec. 31, 2027.
 - $150 _every six months_ at [these locations](https://www.opentable.com/visa-dining-program).
 - 3x Points on takeout and delivery.
 
-### Other
+## Other
 
 - $300 _semi-annually_ for entertainment tickets via StubHub or Viagogo - Activation needed.
 - $250 for AppleTV+ and Apple Music - Activation needed.
 - $10 _per month_ for Lyft rides (plus 5x Points per ride) - No carryover!
 
 There are a few other benefits if you spend more than $75,000 a year (6,250 a month, average).
+
+---
 
 ## From the Email
 
