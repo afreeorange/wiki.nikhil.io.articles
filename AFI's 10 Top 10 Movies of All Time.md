@@ -1,6 +1,6 @@
 [Source](https://www.afi.com/afis-10-top-10/)
 
-### Animation
+## Animation
 
 | #   | Title                           | Year |
 | --- | ------------------------------- | ---- |
@@ -15,7 +15,7 @@
 | 9   | Cinderella                      | 1950 |
 | 10  | Finding Nemo                    | 2003 |
 
-### Romantic Comedy
+## Romantic Comedy
 
 | #   | Title                   | Year |
 | --- | ----------------------- | ---- |
@@ -30,7 +30,7 @@
 | 9   | Harold and Maude        | 1971 |
 | 10  | Sleepless in Seattle    | 1993 |
 
-### Western
+## Western
 
 | #   | Title                              | Year |
 | --- | ---------------------------------- | ---- |
@@ -45,7 +45,7 @@
 | 9   | Stagecoach                         | 1939 |
 | 10  | Cat Ballou                         | 1965 |
 
-### Sports
+## Sports
 
 | #   | Title                    | Year |
 | --- | ------------------------ | ---- |
@@ -60,7 +60,7 @@
 | 9   | National Velvet          | 1945 |
 | 10  | Jerry Maguire            | 1996 |
 
-### Mystery
+## Mystery
 
 | #   | Title              | Year |
 | --- | ------------------ | ---- |
@@ -75,7 +75,7 @@
 | 9   | Dial M for Murder  | 1954 |
 | 10  | The Usual Suspects | 1995 |
 
-### Fantasy
+## Fantasy
 
 | #   | Title                                             | Year |
 | --- | ------------------------------------------------- | ---- |
@@ -90,7 +90,7 @@
 | 9   | The Thief of Bagdad                               | 1924 |
 | 10  | Big                                               | 1988 |
 
-### Sci-Fi
+## Sci-Fi
 
 | #   | Title                          | Year |
 | --- | ------------------------------ | ---- |
@@ -105,7 +105,7 @@
 | 9   | Invasion of the Body Snatchers | 1956 |
 | 10  | Back to the Future             | 1985 |
 
-### Gangster
+## Gangster
 
 | #   | Title                 | Year |
 | --- | --------------------- | ---- |
@@ -120,7 +120,7 @@
 | 9   | Little Caesar         | 1931 |
 | 10  | Scarface              | 1983 |
 
-### Courtroom Drama
+## Courtroom Drama
 
 | #   | Title                       | Year |
 | --- | --------------------------- | ---- |
@@ -135,7 +135,7 @@
 | 9   | A Cry in the Dark           | 1988 |
 | 10  | Judgment at Nuremberg       | 1961 |
 
-### Epic
+## Epic
 
 | #   | Title                          | Year |
 | --- | ------------------------------ | ---- |
