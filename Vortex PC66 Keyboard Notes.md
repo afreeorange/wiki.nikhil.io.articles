@@ -95,8 +95,6 @@ Here's the config. The device ignored at the end of it is my Kensington Wireless
                                     {
                                         "identifiers": [
                                             {
-                                                "is_keyboard": true,
-                                                "is_pointing_device": false,
                                                 "product_id": 592,
                                                 "vendor_id": 1452
                                             }
@@ -118,8 +116,6 @@ Here's the config. The device ignored at the end of it is my Kensington Wireless
                                     {
                                         "identifiers": [
                                             {
-                                                "is_keyboard": true,
-                                                "is_pointing_device": false,
                                                 "product_id": 592,
                                                 "vendor_id": 1452
                                             }
@@ -144,8 +140,6 @@ Here's the config. The device ignored at the end of it is my Kensington Wireless
                                     {
                                         "identifiers": [
                                             {
-                                                "is_keyboard": true,
-                                                "is_pointing_device": false,
                                                 "product_id": 592,
                                                 "vendor_id": 1452
                                             }
@@ -177,6 +171,56 @@ Here's the config. The device ignored at the end of it is my Kensington Wireless
                         "vendor_id": 1149
                     },
                     "ignore": true
+                },
+                {
+                    "identifiers": {
+                        "is_keyboard": true,
+                        "product_id": 36897,
+                        "vendor_id": 11720
+                    },
+                    "simple_modifications": [
+                        {
+                            "from": { "key_code": "c" },
+                            "to": [{ "key_code": "up_arrow" }]
+                        },
+                        {
+                            "from": { "key_code": "d" },
+                            "to": [{ "key_code": "down_arrow" }]
+                        },
+                        {
+                            "from": { "key_code": "e" },
+                            "to": [{ "key_code": "left_arrow" }]
+                        },
+                        {
+                            "from": { "key_code": "f" },
+                            "to": [{ "key_code": "right_arrow" }]
+                        },
+                        {
+                            "from": { "key_code": "g" },
+                            "to": [{ "key_code": "a" }]
+                        },
+                        {
+                            "from": { "key_code": "h" },
+                            "to": [{ "key_code": "x" }]
+                        },
+                        {
+                            "from": { "key_code": "i" },
+                            "to": [{ "key_code": "y" }]
+                        },
+                        {
+                            "from": { "key_code": "j" },
+                            "to": [{ "key_code": "b" }]
+                        }
+                    ]
+                },
+                {
+                    "identifiers": {
+                        "is_keyboard": true,
+                        "is_pointing_device": true,
+                        "product_id": 592,
+                        "vendor_id": 1452
+                    },
+                    "ignore": false
                 }
             ],
             "name": "Default profile",
