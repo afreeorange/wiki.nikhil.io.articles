@@ -564,6 +564,27 @@ sudo apt update
 sudo apt install google-chrome-stable
 ```
 
+### Beeping
+
+[Sounded like this](/assets/server-beeping.m4a). Claude Opus 5.5 helped me diagnose the issue: CPU was overheating:
+
+> **What the log and sensors show**
+> - The CPU keeps slowing itself down to cool off. That's what the hundreds of "Processor Throttled" entries mean. Each one lasts 0–11 seconds, which fits your beeps of random length.
+> - It has hit its shutdown-level limit twice. The CPU reached 100 °C, the critical threshold, on Dec 10 (two separate times). The manual's one runtime beep code, a long continuous beep, is for overheating.
+> - It's hot right now. Your sensor output shows the CPU at 87 °C, which is already near the 95 °C warning line. Everything else (board chip, RAM, voltage regulator, system) is a normal 36–55 °C, so the heat is coming from the CPU itself.
+> - The timing isn't random. Almost every event happens between 02:00 and 05:00 UTC. That's 8–11 PM your time, so something loads the CPU every evening: you using it, or a scheduled job.
+
+Logs were supplied via
+
+```bash
+sudo ipmitool sel elist
+sudo ipmitool sensor
+```
+
+This was related to the Plex Media Server running a scheduled "Loudness Analysis" job. I disabled all the unnecessary stuff in Plex -> Profile -> Account Settings -> Library -> Analyze audio tracks for loudness (set to "Never"). Disabled a few other jobs I didn't need as well.
+
+I am using the stock heatsink and will order a better one.
+
 ## Backups
 
 Made sure to do this to two external, encrypted drives. All datasets and snapshots. See [these](/ZFS_and_Backups) [two](/ZFS_Notes) pages for more notes.
