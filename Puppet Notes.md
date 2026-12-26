@@ -177,7 +177,7 @@ Add this to the bottom of `/etc/puppet/puppet.conf` on the puppetmaster:
 You can also, apparently, create `/etc/puppet/autosign.conf` and append the domain or CIDR for which the master will autosign.
 
     *.example.com
-    10.212.8.0/24
+    192.168.1.0/24
 
 ### 'Kicking' a Puppet
 
