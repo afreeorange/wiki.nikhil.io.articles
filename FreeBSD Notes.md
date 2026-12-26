@@ -201,13 +201,13 @@ Using `date +%Y-%m-%dT%k:%M:%S` for a nice ISO-8601 formatted date:
 
 ZFS is awesome with NFS. Here, I share a filesystem with my trusted network, after setting up my NFS server according [to the FreeBSD manual](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/network-nfs.html).
 
-    zfs sharenfs='-network 10.212.8.0 -mask 255.255.255.0 -maproot root' tank/home
+    zfs sharenfs='-network 192.168.1.0 -mask 255.255.255.0 -maproot root' tank/home
 
 Export data is *not* written to `/etc/exports` (as you would expect) but to `/etc/zfs/exports`. Check your mounts with the usual:
 
     [root@lucifer ~]# showmount -e
     Exports list on localhost:
-    /tank/home                         10.212.8.0
+    /tank/home                         192.168.1.0
 
 Unlike traditional NFS, you don't have to restart `mountd` every time you redefine your mount points.
 
