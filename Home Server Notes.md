@@ -10,7 +10,7 @@ Read the [Community Hardware Guide](https://forums.freenas.org/index.php?resourc
 
 * SuperMicro X11SSM-F-O Micro-ATX: [website](https://www.supermicro.com/products/motherboard/Xeon/C236_C232/X11SSM-F.cfm), [manual](/assets/X11SSM-F-O-manual.pdf), [quick reference]([manual](/assets/X11SSM-F-O-quick-reference.pdf))
 * Intel [Xeon E3-1230 V6 Kaby Lake](https://www.intel.com/content/www/us/en/products/sku/97473/intel-xeon-processor-e31245-v6-8m-cache-3-70-ghz/specifications.html)
-* Seasonic [FOCUS Plus Series SSR-850PX 850W 80+ Platinum](https://www.newegg.com/Product/Product.aspx?Item=N82E16817151190)
+* Seasonic [FOCUS Plus Series SSR-850PX 850W 80+ Platinum](https://www.newegg.com/Product/Product.aspx?Item=N82E16817151190). I discovered later that I needed a Supermicro PWS-series or another PMBus PSU to collect data on power usage (this is done via [DCMI](https://en.wikipedia.org/wiki/Data_Center_Manageability_Interface)).
 * 4 x Crucial [16GB ECC Unbuffered](http://www.crucial.com/usa/en/x11ssm-f/CT7982341) memory (`CT7982341`: DDR4-2133MHz PC4-17000 ECC Unbuffered CL15 288-Pin DIMM 1.2V Dual Rank Memory Module) - Finding additional memory was a _nightmare_.
 * 5 x Western Digital [4TB Red NAS Drives](https://www.wdc.com/products/internal-storage/wd-red.html)
 * [NZXT Source 210](http://www.amazon.com/gp/product/B005869A7K)
