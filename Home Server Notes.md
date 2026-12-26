@@ -249,13 +249,13 @@ When you make changes to the configuration YAML files, merely restarting the con
 docker ps
 
 # Assume it's called `plex`. Now stop it
-docker compose -f /zpool/docker/plex.yml -p plex stop
+docker compose -f /tank/docker/plex.yml -p plex stop
 
 # Make your changes to the config YAML, and then bring **another** container back up!
-docker compose -f /zpool/docker/plex.yml -p plex up -d
+docker compose -f /tank/docker/plex.yml -p plex up -d
 
 # **** THIS WILL NOT APPLY CHANGES! ****
-docker compose -f /zpool/docker/plex.yml -p plex start
+docker compose -f /tank/docker/plex.yml -p plex start
 ````
 
 [Review this](https://stackoverflow.com/a/67335047) for the differences between `always`, `unless-stopped`, etc.
@@ -465,6 +465,102 @@ ExecStart = /root/.local/share/mise/installs/python/3.13.5/bin/glances -w -t 5 -
 WantedBy = multi-user.target
 ```
 
+### Prometheus and Grafana
+
+Wanted pretty graphs of everything on the box: CPU, memory, temperatures, fans, ZFS, and containers. Prometheus collects the numbers and Grafana draws them. Made a single Docker Compose file with five containers:
+
+- `prometheus` stores the metrics. Keeps a year of data, capped at 20GB.
+- `grafana` draws the graphs.
+- [`node-exporter`](https://github.com/prometheus/node_exporter) reports OS stats. Runs on the host network so it sees the real machine and not a container.
+- [`ipmi-exporter`](https://github.com/prometheus-community/ipmi_exporter) reports what the BMC sees (the same readings as `ipmitool sensor`).
+- [`cadvisor`](https://github.com/google/cadvisor) reports CPU and memory per container.
+
+Prometheus and Grafana get their own LAN IPs on the `macvlan` network (note: a `macvlan` container can't talk to its own host, so Prometheus reaches `node-exporter` through a second internal bridge network instead.)
+
+```bash
+# The IPMI exporter needs this device. It's there if `sudo ipmitool sensor` works
+ls /dev/ipmi0
+
+# Else
+sudo modprobe ipmi_devintf ipmi_si
+
+# Grafana admin password
+echo "GRAFANA_ADMIN_PASSWORD=something-strong-lol" > /tank/docker/monitoring/.env
+
+# Bring it all up
+cd /tank/docker/monitoring
+docker compose up -d
+
+# Prometheus will be on port 9090
+# Grafana will be on port 3000
+```
+
+#### ZFS Metrics
+
+`node-exporter` knows nothing useful about pools, scrubs or datasets. So a little script runs `zpool` and `zfs` every 5 minutes and dumps the numbers into a text file that `node-exporter` reads (its "textfile collector"). Another script does the same every hour for the size of each container's config folder.
+
+```bash
+# /etc/systemd/system/zfs-metrics.service
+[Unit]
+Description=Write ZFS metrics for node_exporter textfile collector
+
+[Service]
+Type=oneshot
+User=nikhil
+ExecStart=/tank/docker/monitoring/zfs/zfs-metrics.sh
+
+# /etc/systemd/system/zfs-metrics.timer
+[Unit]
+Description=Write ZFS metrics every 5 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target
+
+# /etc/systemd/system/container-disk.service
+[Unit]
+Description=Write container config dir sizes for node_exporter textfile collector
+
+[Service]
+Type=oneshot
+User=nikhil
+Nice=19
+IOSchedulingClass=idle
+ExecStart=/tank/docker/monitoring/containers/container-disk.sh
+
+# /etc/systemd/system/container-disk.timer
+[Unit]
+Description=Write container config dir sizes every hour
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target
+```
+
+```bash
+cd /tank/docker/monitoring
+
+# Install both timers
+sudo cp zfs/zfs-metrics.{service,timer} containers/container-disk.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now zfs-metrics.timer container-disk.timer
+
+# Make sure they're scheduled
+systemctl list-timers | grep -E 'zfs-metrics|container-disk'
+```
+
+The first `container-disk` run takes a few minutes. `du` on the Plex folder is slow.
+
+#### Dashboards
+
+The dashboards are JSON files in `grafana/provisioning/dashboards/json/`, and Grafana loads them on startup. They're read-only in the UI, which is what I wanted. Don't edit the JSON by hand! Grafana picks up changes within a few seconds. If it doesn't, `docker restart grafana`. Metrics live in `/tank/docker/config/monitoring/{prometheus,grafana}` and come to a few GB a year.
+
 ## Miscellaneous Notes
 
 - I use DuckDNS for Dynamic DNS
@@ -607,18 +703,18 @@ sudo zpool create \
   -O keylocation=prompt \
   -O xattr=sa \
   -O atime=off \
-  backup-03 /dev/sdg
+  backup-drive /dev/sdg
 
 # Export. Re-import, unlock to write to disk.
-sudo zpool export backup-03
-sudo zpool import backup-03
-sudo zfs load-key -r backup-03
+sudo zpool export backup-drive
+sudo zpool import backup-drive
+sudo zfs load-key -r backup-drive
 
 # Lock the drive
-sudo zfs unload-key -r backup-03
+sudo zfs unload-key -r backup-drive
 
 # Change the key
-sudo zfs change-key backup-03
+sudo zfs change-key backup-drive
 ```
 
 ### Removing Encryption on Backup Drive

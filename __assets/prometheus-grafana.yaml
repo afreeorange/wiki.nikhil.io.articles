@@ -1,0 +1,103 @@
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: unless-stopped
+    user: "1000:1000"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=1y     # keep a year of data
+      - --storage.tsdb.retention.size=20GB   # safety cap; oldest data is dropped first
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - /tank/docker/config/monitoring/prometheus:/prometheus
+    networks:
+      macvlan:
+        ipv4_address: 192.168.1.21
+      internal: {}
+    extra_hosts:
+      # macvlan containers can't reach their own host, so reach node_exporter
+      # (host network) via the internal bridge gateway
+      - "host.docker.internal:172.20.0.1"
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: grafana
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-changeme}
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/provisioning/dashboards/json/server.json
+    volumes:
+      - /tank/docker/config/monitoring/grafana:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    networks:
+      macvlan:
+        ipv4_address: 192.168.1.20
+    depends_on:
+      - prometheus
+
+  node-exporter:
+    image: quay.io/prometheus/node-exporter:latest
+    container_name: node-exporter
+    restart: unless-stopped
+    # host network + host PID so it sees the real machine, not the container
+    network_mode: host
+    pid: host
+    command:
+      - --path.rootfs=/host
+      # ZFS pool/dataset/scrub metrics written by zfs/zfs-metrics.sh
+      - --collector.textfile.directory=/host/tank/docker/monitoring/zfs/textfile
+    volumes:
+      - /:/host:ro,rslave
+
+  ipmi-exporter:
+    image: prometheuscommunity/ipmi-exporter:latest
+    container_name: ipmi-exporter
+    restart: unless-stopped
+    user: root                     # reading the local BMC needs root
+    devices:
+      - /dev/ipmi0:/dev/ipmi0
+    command:
+      - --config.file=/config.yml
+    volumes:
+      - ./ipmi/ipmi_local.yml:/config.yml:ro
+    # no ports published: only Prometheus (internal network) scrapes it
+    networks:
+      - internal
+
+  # Per-container CPU / memory / network
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.55.1   # :latest tag is stale; pin
+    container_name: cadvisor
+    restart: unless-stopped
+    privileged: true            # reads cgroups of every container
+    devices:
+      - /dev/kmsg
+    command:
+      - --docker_only=true                # containers only, no systemd slices
+      - --housekeeping_interval=30s       # match Prometheus scrape interval
+      - --store_container_labels=false    # avoid label explosion
+      - --disable_metrics=percpu,sched,tcp,udp,advtcp,process,hugetlb,referenced_memory,cpu_topology,resctrl,diskIO   # diskIO: ZFS hides per-container I/O
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    # no ports published: only Prometheus (internal network) scrapes it
+    networks:
+      - internal
+
+networks:
+  macvlan:
+    name: my-macvlan
+    external: true
+  internal:
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+          gateway: 172.20.0.1
