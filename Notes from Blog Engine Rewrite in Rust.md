@@ -59,6 +59,32 @@ Rust's STDLIB is as shit as Python's with datetime manipulation (which is rather
 
 Like Python you are expected to use richer libraries: `chrono` or `jiff` (I like the latter.)
 
+## Strings
+
+### Concatenation
+
+Just use `format!()`. Rust's version of Python f-strings.
+
+Also, `.display()` returns `&str` and `.to_str()` returns `Option<&str>`. So you used:
+
+```rust
+let pattern = format!("{}/**/*.md", content_dir.display());
+```
+
+Here's some concatenation drama:
+
+```rust
+let a = String::from("foo");
+let s = a + "/bar";            // ok: String + &str
+let s = "foo" + "bar";         // error: &str + &str
+let s = "foo".to_owned() + "bar"; // ok
+```
+
+## Miscellaneous
+
+HAD TO ENABLE "AUTO COMMENT BLOCKS" PLUGIN FOR FUCKING COMMENT CONTINUATIONS (and that too with Shift+Enter)
+
 ## References
 
 - [Great explainer on Async Rust](https://www.youtube.com/watch?v=wXtngLBkK4Q)
+- [FrontMatter parser](https://github.com/r7kamura/fronma) (really a wrapper)
