@@ -57,7 +57,7 @@ Now define the traffic:
 sudo ufw allow Immich
 
 # Specifically
-sudo ufw allow from 10.212.10.0/24 to any app Immich
+sudo ufw allow from 192.168.1.0/24 to any app Immich
 ```
 
 See the next section on how to delete rules.
