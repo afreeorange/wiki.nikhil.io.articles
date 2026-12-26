@@ -11,7 +11,7 @@ zfs list -r -t snapshot -o name -H mypool
 zfs rename mypool/dataset_foo mypool/dataset_bar
 
 # View the space used by snapshots and the pool
-zfs get used,usedds,usedbysnapshots,usedrefreserv orangepool/media
+zfs get used,usedds,usedbysnapshots,usedrefreserv tank/media
 
 # Look for zpools
 zfs import
@@ -99,10 +99,10 @@ I ended up just making a small script that uses `rsync` and snapshots. Sample:
 TIMESTAMP=$(date "+%Y-%m-%dT%H.%M.%S")
 
 zfs snapshot "backup/miscellaneous@$TIMESTAMP"
-rsync -avWHh --progress --stats /mnt/orangepool/miscellaneous/ /mnt/backup/miscellaneous/
+rsync -avWHh --progress --stats /mnt/tank/miscellaneous/ /mnt/backup/miscellaneous/
 
 zfs snapshot "backup/media@$TIMESTAMP"
-rsync -avWHh --progress --stats /mnt/orangepool/media/ /mnt/backup/media/
+rsync -avWHh --progress --stats /mnt/tank/media/ /mnt/backup/media/
 ```
 
 Other useful commands:
